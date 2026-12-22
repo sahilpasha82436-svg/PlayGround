@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#07111b">
+  <title>GROVE: Last Stand</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas id="game" aria-label="3D city arena game"></canvas>
+    <div class="vignette"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">G</span><div><b>GROVE</b><small>LAST STAND</small></div></div>
+      <div class="mission"><span class="eyebrow">CITY ALERT · SECTOR 09</span><strong id="mission-text">STOP THE DRONE SQUAD</strong></div>
+      <button class="sound-btn" id="sound-btn" aria-label="Toggle sound">♫ <span>SOUND ON</span></button>
+    </header>
+    <section class="status-panel">
+      <div class="status-head"><span>VITALS</span><span id="health-text">100%</span></div><div class="meter"><i id="health-bar"></i></div>
+      <div class="status-head rage-label"><span>RAGE CORE</span><span id="rage-text">0%</span></div><div class="meter rage-meter"><i id="rage-bar"></i></div>
+    </section>
+    <section class="objective"><span class="target-dot"></span><span id="objective-text">Drones disabled</span><b id="count-text">0 / 8</b></section>
+    <div class="score"><small>SCORE</small><strong id="score-text">000000</strong></div>
+    <div class="toast" id="toast"></div>
+    <div class="center-message" id="center-message"></div>
+    <div class="crosshair">＋</div>
+    <div class="bottom-hint"><span>WASD</span> MOVE <i>·</i> <span>SPACE</span> SMASH <i>·</i> <span>SHIFT</span> RAGE DASH <i>·</i> <span>E</span> PICK UP / THROW</div>
+    <div class="mobile-controls" id="mobile-controls">
+      <div class="stick-zone" id="stick-zone"><div class="stick" id="stick"></div></div>
+      <div class="mobile-actions"><button data-action="smash">SMASH</button><button data-action="dash">DASH</button><button data-action="throw">THROW</button></div>
+    </div>
+    <div class="overlay" id="start-overlay">
+      <div class="intro-card">
+        <div class="pretitle"><i></i> OPEN CITY · SURVIVAL MODE</div>
+        <h1>THE CITY<br><em>NEEDS A GIANT.</em></h1>
+        <p>They sent a drone army. You brought the ground.</p>
+        <div class="hero-stats"><span><b>08</b> HOSTILE DRONES</span><span><b>01</b> VERY ANGRY GIANT</span></div>
+        <button id="start-btn" class="primary-btn">ENTER THE FRAY <span>↗</span></button>
+        <div class="controls-note">WASD / ARROWS MOVE &nbsp;·&nbsp; SPACE SMASH &nbsp;·&nbsp; SHIFT DASH &nbsp;·&nbsp; E THROW</div>
+      </div>
+      <div class="overlay-watermark">GROVE <span>09</span></div>
+    </div>
+    <div class="end-overlay hidden" id="end-overlay"><div class="end-card"><span class="eyebrow">SECTOR 09 · REPORT</span><h2 id="end-title">CITY SECURED</h2><p id="end-copy">The streets are quiet again.</p><div class="final-score" id="final-score">000000</div><button id="restart-btn" class="primary-btn">PLAY AGAIN <span>↗</span></button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
